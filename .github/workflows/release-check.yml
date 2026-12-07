@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   release-check:
-    uses: ipdxco/unified-github-workflows/.github/workflows/release-check.yml@v1.0
+    uses: filecoin-project/unified-github-workflows/.github/workflows/release-check.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46

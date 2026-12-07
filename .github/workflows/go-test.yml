@@ -16,14 +16,14 @@ concurrency:
 
 jobs:
   go-test:
-    uses: ipdxco/unified-github-workflows/.github/workflows/go-test.yml@v1.0
+    uses: filecoin-project/unified-github-workflows/.github/workflows/go-test.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46
     with:
       os-versions: '["ubuntu", "macos"]'
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
   go-test-windows:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-    uses: ipdxco/unified-github-workflows/.github/workflows/go-test.yml@v1.0
+    uses: filecoin-project/unified-github-workflows/.github/workflows/go-test.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46
     with:
       os-versions: '["windows"]'
     secrets:
