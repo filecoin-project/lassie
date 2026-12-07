@@ -15,4 +15,4 @@ concurrency:
 
 jobs:
   go-check:
-    uses: ipdxco/unified-github-workflows/.github/workflows/go-check.yml@v1.0
+    uses: filecoin-project/unified-github-workflows/.github/workflows/go-check.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46
