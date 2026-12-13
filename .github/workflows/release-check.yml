@@ -1,7 +1,7 @@
 name: Release Checker
 
 on:
-  pull_request_target:
+  pull_request:
     paths: [ 'version.json' ]
     types: [ opened, synchronize, reopened, labeled, unlabeled ]
   workflow_dispatch:
@@ -16,4 +16,5 @@ concurrency:
 
 jobs:
   release-check:
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.head.repo.fork }}
     uses: filecoin-project/unified-github-workflows/.github/workflows/release-check.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46
