@@ -46,9 +46,9 @@ func (h Heyfil) CanTranslate(s string) bool {
 
 func (h Heyfil) endpoint() string {
 	if h.Endpoint == "" {
-		return DefaultHeyfilEndpoint
+		return strings.TrimRight(DefaultHeyfilEndpoint, "/")
 	}
-	return h.Endpoint
+	return strings.TrimRight(h.Endpoint, "/")
 }
 
 // TranslateAll performs a Translate on all strings in the input slice. If none

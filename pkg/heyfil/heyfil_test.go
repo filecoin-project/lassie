@@ -3,6 +3,7 @@ package heyfil_test
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/filecoin-project/lassie/pkg/heyfil"
@@ -144,4 +145,34 @@ func newHeyfilServer() *httptest.Server {
 		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte("NO JSON FOR YOU!"))
 	}))
+}
+
+func TestHeyfilEndpointTrailingSlash(t *testing.T) {
+	var seenPaths []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seenPaths = append(seenPaths, r.URL.Path)
+		if r.URL.Path != "/sp/f01234" {
+			http.Error(w, "unexpected path: "+r.URL.Path, http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"addr_info":{"ID":"12D3KooWKRyzVWW6ChFjQjK4miCty85Niy48tpPV95XdKu1BcvMA","Addrs":["/ip4/1.2.3.4/tcp/1234"]}}`))
+	}))
+	defer srv.Close()
+
+	hf := Heyfil{
+		Endpoint:       srv.URL + "/",
+		TranslateFaddr: true,
+	}
+	got, err := hf.Translate("f01234")
+	if err != nil {
+		t.Fatalf("Translate with trailing-slash endpoint failed (seenPaths=%v): %v", seenPaths, err)
+	}
+	want := "/ip4/1.2.3.4/tcp/1234/p2p/12D3KooWKRyzVWW6ChFjQjK4miCty85Niy48tpPV95XdKu1BcvMA"
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+	if strings.HasSuffix(Heyfil{}.endpoint(), "/") {
+		t.Fatalf("default endpoint() should not end with trailing slash: %q", Heyfil{}.endpoint())
+	}
 }
