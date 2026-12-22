@@ -19,11 +19,11 @@ jobs:
     continue-on-error: true
     steps:
       - name: Download Kubo
-        uses: ipfs/download-ipfs-distribution-action@v1
+        uses: ipfs/download-ipfs-distribution-action@v2
       - name: Start Kubo
         uses: ipfs/start-ipfs-daemon-action@v1
       - name: Download gateway-conformance fixtures
-        uses: ipfs/gateway-conformance/.github/actions/extract-fixtures@v0.8
+        uses: ipfs/gateway-conformance/.github/actions/extract-fixtures@v0.14
         with:
           output: fixtures
           merged: true
@@ -32,11 +32,11 @@ jobs:
           find fixtures -name '*.car' -exec ipfs dag import --pin-roots=false {} \;
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: lassie
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: lassie/go.mod
           cache-dependency-path: lassie/go.sum
@@ -61,7 +61,7 @@ jobs:
           done
 
       - name: Run gateway-conformance tests
-        uses: ipfs/gateway-conformance/.github/actions/test@v0.8
+        uses: ipfs/gateway-conformance/.github/actions/test@v0.14
         with:
           gateway-url: http://127.0.0.1:8888
           specs: +trustless-car-gateway-optional
@@ -75,13 +75,13 @@ jobs:
         run: cat output.md >> $GITHUB_STEP_SUMMARY
       - name: Upload HTML report
         if: failure() || success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gateway-conformance-optional.html
           path: output.html
       - name: Upload JSON report
         if: failure() || success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gateway-conformance-optional.json
           path: output.json
